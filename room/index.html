@@ -1,0 +1,232 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" href="data:,"><style>@view-transition{navigation:auto}</style><title>深海创作室 · Yu in Frame</title>
+<link rel="preload" as="script" href="assets/three-1812295412485062.js"><link rel="preload" as="script" href="assets/room-cdc98adfbbf7935c.js"><link rel="preload" as="image" crossorigin href="assets/room-1-519d5ef23a757a40.webp"><link rel="preload" as="image" crossorigin href="assets/room-2-ca3333add97c9fb4.webp"><link rel="preload" as="image" crossorigin href="assets/room-3-805825547424cc61.webp"><link rel="preload" as="image" crossorigin href="assets/room-6-182ddc32bec68ae5.webp"><link rel="preload" as="image" crossorigin href="assets/room-7-949faf24e5d2732f.jpeg"><link rel="preload" as="image" crossorigin href="assets/room-8-a26dbf5b86aaf1b4.jpeg"><link rel="preload" as="image" crossorigin href="assets/room-10-dad5bc5326f7328a.webp"><link rel="preload" as="image" crossorigin href="assets/room-11-ef4359a9ec1f1ded.webp"><link rel="preload" as="image" crossorigin href="assets/room-12-e4bc3d6d477b768e.webp"><link rel="preload" as="image" crossorigin href="assets/room-13-bed7ec5f996c7b79.webp"><link rel="preload" as="image" crossorigin href="assets/room-14-c477b01371e771db.webp"><link rel="preload" as="image" crossorigin href="assets/room-15-4f86e3b17edb69aa.jpeg"><link rel="preload" as="image" crossorigin href="assets/room-16-b59d446cae7d5ec7.jpeg"><link rel="preload" as="image" crossorigin href="assets/room-17-fb123dbccd477791.jpeg"><script>window.maps156=(async()=>{
+const candidates={"assets/room-4-b3ee99df5d309eea.png":"assets/room-4-gpu-ed10331cf82cf954.webp","assets/room-5-a18b4164698e7732.png":"assets/room-5-gpu-a3f36ac5a58aa9db.webp","assets/sea-5-df54c56b64f3fa8f.png":"assets/sea-5-gpu-47189d3651ab7070.webp","assets/sea-6-2181013cf5396ab3.png":"assets/sea-6-gpu-e0275007bf250425.webp"}
+async function test(){
+ let gl
+ try{
+ const image=new Image()
+ image.src="data:image/png;base64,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"
+ await image.decode()
+ gl=document.createElement('canvas').getContext('webgl2',{powerPreference:'high-performance'})
+ if(!gl||!window.crypto?.subtle)return false
+ const target=gl.TEXTURE_2D
+ gl.bindTexture(target,gl.createTexture())
+ gl.pixelStorei(gl.UNPACK_COLORSPACE_CONVERSION_WEBGL,gl.NONE)
+ gl.texImage2D(target,0,gl.RGBA8,gl.RGBA,gl.UNSIGNED_BYTE,image)
+ gl.bindFramebuffer(gl.FRAMEBUFFER,gl.createFramebuffer())
+ gl.framebufferTexture2D(gl.FRAMEBUFFER,gl.COLOR_ATTACHMENT0,target,gl.getParameter(gl.TEXTURE_BINDING_2D),0)
+ const rgba=new Uint8Array(256*256*4)
+ gl.readPixels(0,0,256,256,gl.RGBA,gl.UNSIGNED_BYTE,rgba)
+ if(gl.getError())return false
+ const digest=await crypto.subtle.digest('SHA-256',rgba)
+ return Array.from(new Uint8Array(digest),x=>x.toString(16).padStart(2,'0')).join('')==='5ff2df68b2954f59ec21a586a980c506905cba5aa9ee2160e86b9b0c56700332'
+ }catch{return false}finally{gl?.getExtension('WEBGL_lose_context')?.loseContext()}
+}
+const fast=await Promise.race([test(),new Promise(resolve=>setTimeout(()=>resolve(false),1800))])
+window.optimized156=fast
+const paths={}
+const groups={sea:[],room:[]};for(const [original,alternate] of Object.entries(candidates)){const group=original.includes("/sea-")?"sea":"room";groups[group].push((async()=>{
+ const img=new Image();img.crossOrigin='anonymous'
+ const path=fast?alternate:original
+ if(group==="sea")img.fetchPriority="high";img.src=path
+ try{await img.decode();paths[original]=path}catch{paths[original]=original}
+})())}
+window.selected156=paths
+return {sea:Promise.all(groups.sea).then(()=>paths),room:Promise.all(groups.room).then(()=>paths)}
+})()
+</script><script>const lengths661={"assets/chair-uv-c3940ab25abb2dcc.bin":22725,"assets/room-mesh-1b64de70310783c7.bin":8642500,"assets/shell-d358bc15ef59fd7f.bin":285998,"assets/studio-adjust-690dee577c9d3f57.bin":970633};
+async function model661(url,total){
+ if(!total)return fetch(url)
+ const mesh=url.includes("room-mesh-")
+ let pos=0,cancelled=false,ctl
+ async function pump(controller){
+  let errors=0
+  while(pos<total&&!cancelled){
+   ctl=new AbortController()
+   let timer
+   function deadline(){clearTimeout(timer);timer=setTimeout(()=>ctl.abort(),30000)}
+   try{
+    deadline()
+    const r=await fetch(url,{headers:pos?{Range:'bytes='+pos+'-'}:{},signal:ctl.signal,cache:errors?'no-store':'default'})
+    if(r.status===206){
+     if(r.headers.get('Content-Range')!=='bytes '+pos+'-'+(total-1)+'/'+total)throw Error('Incorrect range')
+    }else if(r.status!==200)throw Error('Model HTTP '+r.status)
+    const reader=r.body.getReader()
+    let skip=r.status===200?pos:0
+    while(pos<total){
+     deadline()
+     const {value,done}=await reader.read()
+     if(done)throw Error('Incomplete model')
+     const drop=Math.min(skip,value.length);skip-=drop
+     if(value.length===drop)continue
+     const data=value.subarray(drop)
+     if(pos+data.length>total)throw Error('Incorrect model length')
+     controller.enqueue(data);pos+=data.length
+     window.last661=performance.now()
+     if(mesh)window.progress661=pos/total
+    }
+    controller.close()
+    return
+   }catch(err){
+    ctl.abort()
+    if(cancelled)return
+    if(++errors>3)throw err
+    window.retries661++
+    try{await new Promise(r=>setTimeout(r,400*errors*errors))}finally{window.retries661--}
+   }finally{clearTimeout(timer)}
+  }
+ }
+ const body=new ReadableStream({start:pump,cancel(){cancelled=true;ctl?.abort()}})
+ return new Response(body,{headers:{'Content-Type':'application/octet-stream','Content-Length':String(total)}})
+}
+window.progress661=0
+window.retries661=0
+
+
+window.clip67=(async()=>{
+ const url=new URL('assets/sea-8-a1f28c3c991012ee.mp4',document.baseURI).href
+ const response=await model661(url,12554111)
+ const blob=await response.blob()
+ return URL.createObjectURL(blob.slice(0,blob.size,'video/mp4'))
+})().catch(()=>{window.clipError67=true;return ''})
+window.pending155=new Map();["assets/chair-uv-c3940ab25abb2dcc.bin","assets/room-9-896f39dc6e34b9be.webp","assets/room-mesh-1b64de70310783c7.bin","assets/shell-d358bc15ef59fd7f.bin","assets/studio-adjust-690dee577c9d3f57.bin"].forEach(file=>{
+const url=new URL(file,document.baseURI).href
+const task=(async()=>{
+let cache
+try{
+cache=await caches.open('moreyuu-assets-7155')
+const hit=await cache.match(url)
+if(hit&&hit.ok)return hit
+}catch{}
+const response=await model661(url,lengths661[file])
+if(!response.ok)throw Error(file+' '+response.status)
+if(cache)try{cache.put(url,response.clone()).catch(()=>{})}catch{}
+return response
+})()
+task.catch(()=>{})
+window.pending155.set(file,task)
+})
+window.take155=file=>{const p=pending155.get(file);pending155.delete(file);return p||fetch(file)}
+</script><style>
+*{box-sizing:border-box}body{margin:0;background:#060f16;color:#ffe8bc;font:14px system-ui;overflow:hidden}iframe,canvas,#ref{position:fixed;inset:0;margin:auto;width:min(100vw,178.64vh);height:min(55.98vw,100vh);touch-action:none}header,footer{position:fixed;left:3%;right:3%;display:flex;gap:8px;align-items:center;flex-wrap:wrap}header{top:3%;justify-content:space-between;pointer-events:none}footer{font-size:13px;bottom:2%;justify-content:center}button,select,b,span{padding:9px 14px;border-radius:24px;background:#07141ce8;color:#ffedcf;border:1px solid #fff3;font:inherit}button{cursor:pointer}button.on{color:#122330;background:#f4deb4}b{letter-spacing:2px}#ref{display:none}@media(max-width:650px){button,select,b,span{font-size:11px;padding:7px}footer{bottom:6%}}
+#load153{position:fixed;inset:0;margin:auto;width:max-content;height:max-content;letter-spacing:.15em}#load153[hidden]{display:none}</style>
+<style>
+#arrival{position:fixed;inset:0;background:#060f16;z-index:10;transition:opacity .32s;pointer-events:auto}
+#arrival img{width:100%;height:100%;object-fit:contain;display:block}
+#arrival.done{opacity:0;pointer-events:none}
+#load153{inset:auto 0 max(6vh,env(safe-area-inset-bottom));z-index:11;color:#ffebcd;opacity:1;padding:12px 22px;background:#061522ed;font-size:13px;max-width:94vw}
+#load153:disabled{cursor:progress}
+#load153:disabled:before{content:"";display:inline-block;width:7px;height:7px;margin:0 12px 1px 0;border-radius:50%;background:#ffd293;animation:pulse 1.6s ease-in-out infinite alternate}
+@keyframes pulse{to{opacity:.3}}
+@media(prefers-reduced-motion:reduce){#arrival{transition:none}#load153:disabled:before{animation:none}}
+#arrival .title154,#arrival .tip154{display:none}
+@media(max-aspect-ratio:4/5){
+#arrival .title154,#arrival .tip154{display:block;position:absolute;width:100%;text-align:center;font-weight:400}
+.title154{bottom:calc(50% + 34vw);letter-spacing:.24em;font-size:12px;color:#dfc7a1}
+.title154 strong{display:block;font:400 27px/1.8 Georgia,serif;letter-spacing:.12em;color:#fff1d6}
+.tip154{top:calc(50% + 30vw);color:#abc3cc;font-size:13px;letter-spacing:.08em}
+#load153{bottom:12vh}
+}
+</style>
+<style>
+header,footer{display:none!important}
+#arrival{background:radial-gradient(ellipse at 50% 0%,#0c3c50,#03101b 75%);transition:opacity .8s ease}
+#arrival img{opacity:.46;filter:blur(5px);object-fit:cover;transform:scale(1.04)}
+#arrival:after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,#03152744,#01101b99)}
+#arrival .title154,#arrival .tip154{display:none}
+#launch{position:absolute;z-index:1;inset:0;display:grid;place-content:center;justify-items:center;text-align:center;color:#f7eee1;gap:15px;font:13px system-ui}
+#launch small{letter-spacing:.38em;color:#e9cfa2;font-size:11px}
+#launch h1{font:400 clamp(30px,5vw,56px)/1.4 Georgia,"Songti SC",SimSun,serif;letter-spacing:.14em;margin:0 0 12px}
+#launch output{color:#d2e4eb;letter-spacing:.12em}
+#bar{width:min(275px,67vw);height:2px;background:#ffffff36;overflow:hidden}
+#bar i{display:block;height:100%;background:#f6dcb2;transition:width .4s;width:0}
+#launch svg{width:66px;stroke:#d9b886;fill:none;animation:swell 2s infinite alternate ease-in-out}
+@keyframes swell{to{transform:translateY(-6px);opacity:.6}}
+#load153:disabled{display:none}
+#load153:not(:disabled){z-index:15;bottom:7%;cursor:pointer}
+#visitor button,#tip716{font:13px system-ui;background:#06121cbd;color:#feedcf;border:1px solid #fff3;padding:9px 15px;backdrop-filter:blur(10px);box-shadow:0 3px 15px #0002;letter-spacing:.04em}
+#visitor button:hover,#visitor button:focus-visible{background:#183849;border-color:#e7c693}
+#visitor button{position:fixed;top:max(18px,env(safe-area-inset-top));z-index:4}
+#motion{right:3%}#back716{left:3%}
+#tip716{position:fixed;bottom:6%;left:50%;transform:translateX(-50%);border-radius:24px;pointer-events:none;white-space:nowrap;transition:opacity .4s;opacity:0;z-index:3}
+#tip716.show{opacity:1}
+#visitor .key716:not(:focus-visible){clip-path:inset(100%);pointer-events:none}
+#visitor .key716{left:50%;transform:translateX(-50%);top:18%}
+#visitor[hidden],#visitor [hidden]{display:none}
+@media(max-width:600px){#tip716{font-size:12px;white-space:normal;text-align:center;width:max-content;max-width:80vw}#visitor button{font-size:12px}}
+@media(prefers-reduced-motion:reduce){#launch svg{animation:none}#arrival,#bar i,#tip716{transition:none}}
+</style>
+<style>#visitor #motion{width:41px;height:41px;display:grid;place-content:center;padding:0;border-radius:50%;background:#06192765;border-color:#fff4;backdrop-filter:blur(8px);transition:background .25s,transform .25s}
+#visitor #motion:hover{background:#0d3146ba;transform:scale(1.07)}
+#motion svg{width:19px;height:19px;fill:currentColor;pointer-events:none}
+#motion[data-live="true"] .start717,#motion:not([data-live="true"]) .stop717{display:none}
+#visitor .spot717,#visitor .spot717:hover,#visitor .spot717:focus-visible{position:fixed;transform:translate(-50%,-50%);width:44px;height:44px;padding:0;background:transparent;border:none;backdrop-filter:none;box-shadow:none;touch-action:manipulation}
+
+.spot717:before,.spot717:after{content:"";position:absolute;left:17px;top:21px;width:10px;height:1px;background:#fff9eb;opacity:.62;transition:opacity .18s}
+.spot717:after{transform:rotate(90deg)}
+.spot717:is(.lit,:hover,:focus-visible):before,.spot717:is(.lit,:hover,:focus-visible):after{opacity:1}
+.spot717 em{position:absolute;top:-23px;left:50%;transform:translate(-50%,5px);font:12px system-ui;white-space:nowrap;letter-spacing:.1em;border-radius:20px;background:#041625bd;color:#fff3d9;padding:6px 12px;opacity:0;transition:opacity .24s,transform .24s;pointer-events:none}
+.spot717:hover em,.spot717.lit em,.spot717:focus-visible em{opacity:1;transform:translate(-50%,0)}
+#visitor .spot717[hidden]{display:none}
+</style><div id="arrival"><div id="launch"><svg viewBox="0 0 72 32" aria-hidden="true"><path d="M2 10 Q10 2 19 10 T36 10 T53 10 T70 10 M2 21 Q10 13 19 21 T36 21 T53 21 T70 21"/></svg><small>YU IN FRAME</small><h1>深海创作室</h1><div id="bar"><i></i></div><output id="stage716" aria-live="polite">正在载入房间</output></div></div>
+<button id="load153" disabled></button>
+<script>
+(()=>{
+const cover=document.querySelector('#arrival'),stage=document.querySelector('#stage716'),line=document.querySelector('#bar i')
+let since=0,done=false,seen=0,started717=false
+const clock=setInterval(()=>{
+ if(done||window.failed153)return clearInterval(clock)
+ const sea=document.querySelector('#ocean')?.contentWindow
+ const assets=new Set([window,sea].flatMap(w=>w?.performance.getEntriesByType('resource').map(r=>r.name).filter(n=>n.includes('/assets/'))||[]))
+ if(window.clipError67){fail153('video');return}
+ if(sea?.document.readyState==='complete'&&sea.location.href!=='about:blank'&&sea.pending155?.size!==0){fail153('ocean');return}
+ const prepared=window.ready&&window.seaLive&&sea?.start60&&sea.whaleReady&&Number.isFinite(sea.whaleClock717)&&sea.seaControls?.video?.readyState>=2
+ if(prepared&&!started717&&!document.hidden&&sea.seaControls?.video?.readyState>=2){started717=true;sea.begin717()}
+ const playing=sea?.seaControls?.active&&sea.seaControls.video.currentTime>0&&sea.seaClock694>0
+ const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches
+ if(prepared&&!since)since=performance.now()
+ const fallback=prepared&&!playing&&!document.hidden&&performance.now()-since>10000
+ if(fallback&&!document.hidden){
+  const btn=document.querySelector('#load153')
+  btn.disabled=false;btn.hidden=false;btn.textContent='点击启动海景'
+  btn.onclick=()=>{sea.begin717();since=performance.now();btn.disabled=true}
+ }
+ const show=prepared&&playing&&!document.hidden
+ seen=Math.max(seen,show?100:prepared?99:Math.min(94,4+assets.size*1.95))
+ line.style.width=seen+'%'
+ const msg=show?(playing?'海景已就绪':'房间已就绪'):prepared?'正在启动海景':assets.size>=32?'正在绘制光影':assets.size>=12?'正在载入海景与材质':'正在载入房间'
+ if(stage.textContent!==msg)stage.textContent=msg
+ if(show){
+ done=true;clearInterval(clock);window.full66=window.shown154=performance.now();window.firstWhale67=sea.whaleClock717
+ document.querySelector('#load153').hidden=true
+ document.querySelector('#visitor').hidden=false
+ cover.classList.add('done')
+ setTimeout(()=>{cover.remove();window.intro716?.(false)},reduced?0:850)
+ }
+},120)
+})()
+</script>
+<iframe tabindex="-1" aria-hidden="true" id="ocean" src="assets/ocean67.html" style="border:0;pointer-events:none" allow="autoplay"></iframe><canvas id="view"></canvas><img crossorigin id="ref"><header><b>YU IN FRAME　/　7.0.19</b><span id="stat">加载三维模型…</span></header>
+<footer inert><select id="space" aria-label="建筑细节机位"><option value="">房间全景</option><option value="28">床头墙</option><option value="29">踢脚线</option><option value="30">天花板</option><option value="31">筒灯</option><option value="32">弧窗</option><option value="33">玻璃收口</option><option value="bed">床品</option><option value="rug">地毯</option><option value="chair">座椅</option><option value="3">床品 · 对照</option><option value="5">地毯 · 对照</option><option value="6">书柜 · 对照</option><option value="13">音响 · 对照</option><option value="17">椅背 · 对照</option><option value="20">相机 · 对照</option><option value="21">工作桌 · 对照</option><option value="23">键盘 · 对照</option><option value="25">台灯 · 对照</option><option value="27">木地板 · 对照</option><option value="10">前景绿植</option><option value="11">窗台绿植</option><option value="15">书柜垂藤</option><option value="7">矮柜藏书</option><option value="16">灯塔相框</option><option value="19">银色相机</option><option value="22">分镜稿</option><option value="34">窗边音响与唱片机</option><option value="35">黑胶唱片机</option><option value="36">床头木饰面</option><option value="37">皮革笔筒</option><option value="38">嵌入式射灯</option><option value="39">弧窗上沿</option><option value="40">鲸背与海面光束</option><option value="41">椅脚与桌下水光</option><option value="42">床沿与地毯</option><option value="43">桌下侧板</option><option value="44">唱片格层板</option><option value="45">左床头灯</option><option value="46">右床头灯</option></select><button id="glaze" class="on">玻璃开</button><button id="raw">关闭桌地烘焙</button><button id="hy" class="on">开启桌地烘焙</button><button id="still">按住看电脑原图</button><button id="play">前往电脑</button><button id="desk">俯看桌面</button><button id="floor">看地板</button><button id="wood" class="on">胡桃木</button><button id="reset">复位</button></footer><nav id="visitor" hidden aria-label="房间探索"><button id="motion" disabled aria-label="播放海景"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="stop717" d="M6 5h4v14H6zM14 5h4v14h-4z"/><path class="start717" d="M7 4v16l13-8z"/></svg></button><button id="back716" hidden>← 返回全景</button><button class="spot717" id="goSea716"><em>到窗边看海</em></button><button class="spot717" id="goPc716"><em>前往电脑 · 进入作品集</em></button><div id="tip716" role="status"></div></nav>
+<script>function fail153(e){window.failed153=true;console.error(e);const h=document.querySelector('#load153');if(h){h.disabled=false;h.hidden=false;h.textContent='载入失败，点击重试';h.onclick=()=>location.reload()}}</script>
+<script>setTimeout(function check(){if(window.shown154||window.failed153)return;if(!document.hidden&&performance.now()-(window.last661||0)>180000)fail153('载入超时');else setTimeout(check,30000)},240000)</script><script src="assets/three-1812295412485062.js" onerror="fail153('engine')"></script><script src="assets/room-cdc98adfbbf7935c.js" onerror="fail153('room')"></script><style>#door{position:fixed;inset:0;z-index:999;pointer-events:none;opacity:0;background:#020e21 url(assets/room-3-805825547424cc61.webp) center/contain no-repeat;transform:scale(.92);transition:opacity .45s,transform .5s}.entering #door{opacity:1;transform:none}</style><div id="door"></div></html><style>
+#leave62{position:fixed;top:max(18px,env(safe-area-inset-top));left:50%;transform:translateX(-50%);z-index:1000;font:13px/1.3 "Microsoft YaHei",sans-serif;letter-spacing:.05em;color:#f5fcff;background:#031929ab;border:1px solid #fff4;border-radius:32px;padding:0 16px;min-height:41px;backdrop-filter:blur(12px);cursor:pointer;white-space:nowrap}
+#leave62:hover,#leave62:focus-visible{background:#16374d;border-color:#c3eaff}
+.entering #leave62{display:none}
+@media(max-width:420px){#leave62{font-size:12px;padding:0 12px}}
+#hint62{display:none}
+@media(orientation:portrait) and (max-width:740px){
+ html:not(.entering) #hint62{display:block;position:fixed;top:calc(50% + 31vw + 16px);left:0;right:0;color:#b6cddc;text-align:center;pointer-events:none;z-index:10;font:13px/1.5 "Microsoft YaHei",sans-serif;letter-spacing:.06em}
+}
+</style><span id="hint62">横屏可放大场景，左右拖动环顾房间</span><button id="leave62" type="button">← 作品集</button><script>
+;(()=>{
+ const btn=document.getElementById('leave62'),q=new URLSearchParams(location.search)
+ const fromWork=q.get('via')==='work'
+ btn.textContent=fromWork?'← 返回作品':'← 返回作品集'
+ const back=()=>{const prev=window.navigation?.entries?.()[window.navigation.currentEntry.index-1]
+ const ref=prev?.url||document.referrer
+ if(q.has('via')&&history.length>1&&ref&&new URL(ref).origin===location.origin&&!new URL(ref).pathname.endsWith('/room/'))history.back()
+ else location.replace('../'+(q.get('motion')?'?motion='+q.get('motion'):'')+(fromWork?'#work/deep-room':'#featured'))}
+ btn.onclick=back
+})()
+</script>

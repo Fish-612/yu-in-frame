@@ -1,0 +1,108 @@
+<!doctype html><html lang="zh"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Yu in Frame · 深海创作室 V6.0</title><base href="../"><link rel="preload" as="script" href="assets/sea-engine-498a04b9147a0035.js"><link rel="preload" as="script" href="assets/ocean67.js"><link rel="preload" as="image" crossorigin href="assets/sea-3-c90cff659645a312.webp"><link rel="preload" as="image" crossorigin href="assets/sea-4-c4f88d7275ae097c.webp"><link rel="preload" as="image" crossorigin href="assets/sea-7-bd005d6018652f8b.webp"><script>window.pending155=new Map();["assets/fish-track-51688eb64bf20583.bin","assets/marine-life-0162ad159d7c2791.bin","assets/sea-geometry-38dbe9f97d4c7ed7.bin","assets/swim-965cef39ff0d0155.bin","assets/whale-78f25c8ba9b74906.bin"].forEach(file=>{
+const url=new URL(file,document.baseURI).href
+const task=(async()=>{
+let cache
+try{
+cache=await caches.open('moreyuu-assets-7155')
+const hit=await cache.match(url)
+if(hit&&hit.ok)return hit
+}catch{}
+const response=await parent.model661(url,({"assets/fish-track-51688eb64bf20583.bin":575835,"assets/marine-life-0162ad159d7c2791.bin":3770800,"assets/sea-geometry-38dbe9f97d4c7ed7.bin":1553085,"assets/swim-965cef39ff0d0155.bin":288182,"assets/whale-78f25c8ba9b74906.bin":4337882})[file])
+if(!response.ok)throw Error(file+' '+response.status)
+if(cache)try{cache.put(url,response.clone()).catch(()=>{})}catch{}
+return response
+})()
+task.catch(()=>{})
+window.pending155.set(file,task)
+})
+window.take155=file=>{const p=pending155.get(file);pending155.delete(file);return p||fetch(file)}
+</script><style>
+body{margin:0;background:#174968;color:ivory;overflow:hidden;font:14px Arial}canvas{touch-action:none}header,nav{position:fixed;left:0;right:0;display:flex;align-items:center;justify-content:space-between;padding:24px 4vw;background:linear-gradient(#02132499,transparent);pointer-events:none}header{top:0}nav{bottom:0;justify-content:center;gap:6px;background:linear-gradient(transparent,#02132499)}button{pointer-events:auto;border:1px solid #ffffff40;background:#102438bb;color:white;padding:12px 18px;border-radius:26px;cursor:pointer}button.active,button:hover{background:#fff4da;color:#142838}i{font:italic 27px Georgia}small{letter-spacing:2px}#hint{position:fixed;bottom:82px;text-align:center;width:100%;text-shadow:0 1px 4px #000;pointer-events:none}@media(max-width:600px){small{display:none}button{padding:11px}}
+.clean header,.clean nav,.clean #hint{display:none}#hint{bottom:12px;right:18px;text-align:right;width:auto;font-size:12px}nav{padding:16px}header{z-index:2}@media(max-width:950px){#hint{display:none}}@media(max-width:550px){i{font-size:18px}header{padding:12px 2vw}button{font-size:12px}}@media(max-width:800px){header{flex-wrap:wrap;gap:4px}header i{display:none}nav{padding:8px;gap:2px}button{padding:9px 6px;font-size:11px}}
+#toast55{position:fixed;left:50%;bottom:82px;transform:translateX(-50%);max-width:85vw;border-radius:16px;padding:12px 16px;color:#fff;background:#081b2eef;z-index:5;pointer-events:none}
+header{gap:8px}header button,nav button{white-space:nowrap}
+#ocean55[aria-pressed=true]{background:#e6f6fa;color:#102d3b}
+@media(max-width:1250px){header small{display:none}header{padding:15px 2vw}header button{padding:10px 12px}}
+@media(max-width:800px){header{justify-content:center;gap:4px}header button{padding:9px 8px}}
+@media(max-width:445px){header{padding:10px 5px}header button{font-size:11px;padding:9px 5px;letter-spacing:0}}
+@media(max-width:365px){header button{font-size:10px;padding:8px 3px}}
+#compare561[aria-pressed=true]{color:#122f42;background:#fff4da}
+button:disabled{opacity:.5;cursor:default}
+@media(max-width:525px){header{display:grid;grid-template-columns:repeat(3,minmax(0,100px));padding:10px;gap:5px}header button{font-size:12px;padding:8px 4px}}
+#swim564{position:fixed;bottom:22px;left:2.5vw;display:flex;align-items:center;padding:2px 6px;border-radius:24px;background:#081a29b8;border:1px solid #def4ff40;backdrop-filter:blur(10px)}
+#swim564 button{background:transparent;padding:8px 10px;border:0;font-size:12px;letter-spacing:.04em}
+#swim564 button:hover,#swim564 button:focus-visible{background:#fff4da;color:#142838}
+#swim564 input{width:clamp(82px,9vw,156px);height:22px;margin:0 4px;accent-color:#ade1ef;cursor:pointer}
+#swim564[hidden],.clean #swim564{display:none}
+@media(max-width:1160px){#hint{display:none}#swim564{bottom:78px;left:50%;transform:translateX(-50%);white-space:nowrap}}
+@media(max-width:800px){#swim564{bottom:55px}#swim564 input{width:110px}}
+@media(max-height:480px){#swim564{bottom:45px;transform:translateX(-50%) scale(.88)}}
+@media(min-width:1161px){#hint{max-width:29vw;line-height:1.6;bottom:24px}}
+
+#return565{color:#a5edec}#return565:hover,#return565:focus-visible{color:#122f42}@media(max-width:1260px){#hint{display:none}#swim564{bottom:78px;left:50%;transform:translateX(-50%);white-space:nowrap}}@media(max-width:800px){#swim564{bottom:55px}#swim564 input{width:26vw;max-width:120px}#swim564 button{padding:7px 8px}}@media(max-height:480px){#swim564{bottom:44px;transform:translateX(-50%) scale(.88)}}
+#light566{color:#f3dfb8;border:1px solid #eddfbb55;padding:6px 10px}
+#light566[aria-pressed=true]{background:#c8e7eb;color:#123346}
+#light566:hover,#light566:focus-visible{background:#fff4da;color:#142838}
+#swim564{white-space:nowrap}
+@media(min-width:1261px) and (max-width:1450px){#swim564 input{width:98px}#swim564 button{padding:7px 8px}}
+@media(max-width:500px){#swim564{max-width:calc(100vw - 22px);box-sizing:border-box}#swim564 input{width:clamp(44px,calc(100vw - 290px),104px);min-width:0}#swim564 button{font-size:11px;padding:7px 6px}}
+@media(max-width:355px){#swim564 button{padding:7px 4px}#swim564 input{width:46px}}
+
+#medusa57[aria-pressed=true]{color:#c6f3ff;border-color:#a5ddef88;background:#073955ac}
+#medusa57:hover,#medusa57:focus-visible{color:#11394b;background:#e2f5ff}
+@media(max-width:1390px){header small{display:none}}
+@media(min-width:801px) and (max-width:980px){header i{display:none}header button{padding:9px 8px}}
+@media(max-width:630px){header{display:flex;flex-wrap:wrap;gap:4px;justify-content:center;padding:8px 4px}header button{font-size:11px;padding:8px 6px;letter-spacing:0}header i,header small{display:none}}
+@media(max-width:425px){header button{padding:8px 4px}header button:nth-of-type(-n+4){width:23%}header button:nth-of-type(n+5){width:29%}}
+#fish58[aria-pressed=true],#dust58[aria-pressed=true]{color:#c6f3ff;border-color:#a5ddef88;background:#073955ac}
+#fish58:hover,#dust58:hover,#fish58:focus-visible,#dust58:focus-visible{background:#e2f5ff;color:#11394b}
+@media(max-width:1620px){header small{display:none}}
+@media(max-width:1350px){header{padding:14px 2vw;gap:5px}header button{padding:9px 11px}}
+@media(max-width:1120px){header i{display:none}header button{padding:9px 7px;font-size:12px}}
+@media(max-width:850px){header{display:flex;justify-content:center;gap:4px;flex-wrap:wrap;padding:8px 3px}header button{padding:8px 4px;letter-spacing:0;font-size:11px}}
+@media(max-width:710px){header button:nth-of-type(n){width:17.7%;max-width:100px}header button:nth-of-type(n+6){width:21%}}
+@media(max-width:535px){header{display:grid;grid-template-columns:repeat(3,minmax(0,108px));justify-content:center;gap:4px}header button:nth-of-type(n){width:100%;max-width:none;padding:7px 2px}}
+
+#link59[aria-pressed=true]{color:#c6f3ff;border-color:#a5ddef88;background:#073955ac}@media(max-width:980px){header{flex-wrap:wrap;justify-content:center}}:root{--line:1px solid #e6f6ff3d;--paper:#fff1d8;--ink:#102b39;--glass:#071c29be;--edge:clamp(18px,3.1vw,60px)}
+body{font:14px "Microsoft YaHei",sans-serif;background:#041b2b;color:var(--paper)}
+button{font:inherit;outline-offset:3px;transition:color .18s,background .18s}
+button:focus-visible{outline:2px solid #a0e4ff}
+body>canvas{display:block;cursor:grab}body>canvas:active{cursor:grabbing}
+#tools60{position:fixed;inset:0;z-index:3;pointer-events:none;background:linear-gradient(180deg,#00121e70,transparent 17%,transparent 77%,#03111c75)}
+.brand60,.controls60,#guide60,#wide60,nav{position:fixed;align-items:center;display:flex}
+.brand60,.controls60{top:clamp(18px,3.9vh,42px);height:42px}
+.brand60{left:var(--edge);text-shadow:0 2px 10px #05132070;gap:19px}
+.brand60 i{font:italic 32px/1 Georgia;letter-spacing:-1.6px}
+.brand60 span{font:10px Arial;letter-spacing:3.5px;padding:3px 0 3px 19px;border-left:1px solid #fff8}
+.controls60{right:var(--edge);gap:10px}
+.controls60 button,#wide60,nav,#swim564,header#panel60{background:var(--glass);border:var(--line);backdrop-filter:blur(18px);box-shadow:0 6px 21px #06111c18}
+.controls60 button,#wide60{display:flex;align-items:center;justify-content:center;gap:9px;height:42px;padding:0 17px;font-size:13px;color:#fff9ec;letter-spacing:.04em}
+#wide60{height:40px;width:40px;padding:0;right:var(--edge);bottom:calc(var(--edge) + 4px)}
+#wide60[hidden]{display:none}
+.controls60 button:is(:hover,[aria-expanded=true]),#wide60:hover{background:var(--paper);color:var(--ink)}
+nav{z-index:4;bottom:var(--edge);left:50%;right:auto;transform:translateX(-50%);padding:5px;width:max-content;gap:1px;border-radius:40px;pointer-events:auto}
+nav button{border:0;background:transparent;color:#f5f1e9;padding:0 21px;font-size:14px;height:40px;letter-spacing:.06em}
+nav span{font:italic 13px Georgia;opacity:.7;margin-right:9px}
+nav button:hover{background:#fff2;color:white}nav button.active{background:var(--paper);color:var(--ink)}
+#guide60{gap:9px;left:var(--edge);bottom:calc(var(--edge) + 15px);font-size:12px;letter-spacing:.12em;color:#fff9e9df;text-shadow:0 1px 5px #000}
+#swim564,header#panel60{display:none;z-index:6;left:auto;right:var(--edge);top:calc(clamp(18px,3.9vh,42px) + 54px);bottom:auto;transform:none;background:#071d2bf2;border-radius:20px;box-sizing:border-box;padding:15px;width:min(344px,calc(100vw - 32px));max-height:calc(100dvh - 94px);overflow:auto;pointer-events:auto}
+header#panel60.open60,#swim564.open60:not([hidden]){display:grid;grid-template-columns:1fr 1fr;gap:7px}
+#swim564 input{grid-column:1/-1;grid-row:1;width:96%;margin:3px auto 8px}
+#panel60 button:not(#close60),#swim564 button{padding:0 6px;width:100%;max-width:none;font-size:13px;min-height:40px;border:1px solid #e9fbff27;border-radius:10px;color:#f0ece5;background:#ffffff0a}
+#panel60 button[aria-pressed=true]:not(#close60),#swim564 #light566[aria-pressed=true]{background:#214957;color:#c7f8ff}
+#panel60 button:not(#close60):hover,#swim564 button:hover{background:var(--paper);color:var(--ink)}
+.cap60,.note60{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between}
+.cap60{margin:0 0 6px 5px;letter-spacing:.09em}.note60{font-size:11px;color:#b6cad2;padding:8px 4px 1px}
+#panel60 #close60{display:grid;place-items:center;width:32px;padding:0;height:32px}
+#hint,.clean #tools60,.clean #panel60.open60,.clean #swim564.open60:not([hidden]){display:none}
+#boot60{position:fixed;inset:0;z-index:10;background:#082033;display:grid;place-content:center;text-align:center;pointer-events:none;transition:opacity .55s}
+#boot60:before{content:'';position:absolute;inset:0;background:linear-gradient(#05152548,#061c2be6),url('assets/sea-1-c62166fa215a3bd3.webp') center/cover;filter:blur(6px)}
+#boot60 em,#boot60 span{position:relative}#boot60 em{font:italic 54px Georgia}#boot60 span{font-size:12px;letter-spacing:.34em;padding:18px 0;animation:breathe60 1.3s ease-in-out infinite alternate}
+@keyframes breathe60{to{opacity:.54}}.ready60 #boot60{opacity:0}
+@media(max-width:780px){.brand60 span,#guide60{display:none}nav button{padding:0 14px}#wide60{display:none}.controls60 button{font-size:12px;padding:0 11px;gap:6px}.brand60 i{font-size:26px}}
+@media(max-width:520px){.controls60{gap:5px}.controls60 button{font-size:12px;height:38px;padding:0 9px}.controls60 svg{width:16px}nav{bottom:calc(16px + env(safe-area-inset-bottom));width:calc(100vw - 34px);box-sizing:border-box}nav button{flex:1;padding:0;font-size:13px;height:40px}nav span{margin-right:4px;font-size:11px}.brand60 i{font-size:23px}}
+@media(max-width:370px){.controls60 button svg,nav span{display:none}}
+@media(max-height:450px){nav{bottom:8px;padding:3px}nav button{height:32px}.brand60,.controls60{top:7px}#swim564,header#panel60{top:51px;max-height:calc(100dvh - 60px)}}
+@media(prefers-reduced-motion:reduce){#boot60,#boot60 span,button{transition:none;animation:none}}
+#stage60:not(:empty){position:fixed;bottom:106px;left:50%;transform:translateX(-50%);padding:12px 18px;background:#031e2de8;color:white;border-radius:24px;white-space:nowrap}
+</style><script>setTimeout(()=>{const box=document.querySelector('#boot60 span');if(box&&!window.start60)box.textContent='场景尚未载入，请检查浏览器硬件加速或刷新重试'},45000)</script><div id="boot60" role="status"><em>Yu in Frame</em><span>正在进入深海创作室</span></div><header><i>MoreYuu</i><button id="ref">对照原图</button><small>YU IN FRAME　 /　深海创作室 06.0</small><button id="motion">镜头移动　关</button><button id="aoSwitch">接触阴影　开</button></header><img id="photo" style="display:none;position:fixed;inset:0;width:100%;height:100%;pointer-events:none;opacity:.5;object-fit:fill" src="assets/sea-2-2190900dec9b177e.webp"><div id="hint">点击电脑或弧窗换位　·　W 切换鲸鱼　·　小幅转头</div><nav><button>01　全景</button><button>02　电脑前</button><button>03　窗前</button><button>04　工作区</button></nav><script src="assets/sea-engine-498a04b9147a0035.js"></script><script src="assets/ocean67.js"></script></html>

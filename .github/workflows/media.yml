@@ -1,0 +1,33 @@
+name: Import verified public assets
+on:
+  workflow_dispatch:
+  push:
+    paths: ['.github/media.json']
+permissions:
+  contents: write
+jobs:
+  import:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - name: Fetch the published media and verify every byte
+        run: |
+          python3 - <<'PY'
+          from concurrent.futures import ThreadPoolExecutor
+          from pathlib import Path
+          import hashlib,json,subprocess
+          def get(item):
+              f,sha=item
+              p=Path(f)
+              assert not p.is_absolute() and '..' not in p.parts and p.suffix in '.jpg .jpeg .webp .avif .bin .mp4 .png'.split()
+              p.parent.mkdir(exist_ok=True,parents=True)
+              subprocess.run(['curl','--retry','3','-fsS','--max-time','150','-o',f,'https://moreyuu-portfolio.netlify.app/'+f],check=True)
+              if hashlib.sha256(p.read_bytes()).hexdigest()!=sha: raise ValueError(f)
+          with ThreadPoolExecutor(6) as pool: list(pool.map(get,json.load(open('.github/media.json')).items()))
+          PY
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add media room/assets m4.mp4 note.mp4 time.mp4
+          git diff --cached --quiet || git commit -m 'Add verified Yu in Frame portfolio assets'
+          git push origin HEAD:main
