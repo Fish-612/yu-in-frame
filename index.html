@@ -310,7 +310,21 @@ body.clean footer{display:none}
 @media(max-height:540px){body{--bar:50px}}
 @media(prefers-reduced-motion:reduce){#works:after{transition:none}}
 
-#poster{opacity:0}
+#art #poster{opacity:1}
+.yuIntro .studio70{display:inline-flex;position:relative;align-items:center;gap:.8em;margin-top:clamp(12px,1.2vw,26px);font:400 clamp(12px,.91vw,18px)/1.5 "Microsoft YaHei",sans-serif;color:#edf8ff;letter-spacing:.12em;padding:.37em 0;border-bottom:1px solid #d4eeff95;white-space:nowrap}
+.studio70 span{font:normal 1.25em/1 Arial;color:#c2e6ff}
+.studio70:focus-visible{outline:1px solid #e5fbff;outline-offset:5px}
+.studio70:is(:hover,:focus-visible){border-color:#efffff;text-shadow:0 0 9px #98eaff}
+.studio70 i{display:block;position:absolute;bottom:calc(100% + 13px);left:-4px;width:min(20vw,304px);aspect-ratio:16/9;overflow:hidden;border-radius:8px;pointer-events:none;opacity:0;background:#06203b center/cover;box-shadow:0 10px 30px #00163380,inset 0 0 0 1px #c8efff7a}
+.studio70 i:after{content:"";position:absolute;inset:-25%;background:radial-gradient(ellipse at 20% 40%,#8ceeff40,transparent 38%),linear-gradient(115deg,transparent 30%,#bbfaff26 41%,transparent 50%);mix-blend-mode:screen}
+#art .studio70.peek70 i{opacity:1}
+.full23 .studio70 i{transition:opacity .22s,transform .32s;transform:translateY(7px) scale(.975);transform-origin:20% bottom}
+.full23 .studio70.peek70 i{transform:none}
+.full23 .studio70.peek70 i:after{animation:glow70 4s ease-in-out infinite alternate}
+@keyframes glow70{from{transform:translate(-12%,2%) rotate(-6deg)}to{transform:translate(12%,-3%) rotate(5deg)}}
+@media(max-width:599px){#gallery .yuIntro .studio70{position:relative;top:auto;right:auto;margin:8px 0 0;padding:11px 0;font-size:13px}}
+html.enter70:after{content:"";position:fixed;inset:0;z-index:2147483646;background:#031326;animation:dive70 .22s ease-out both;pointer-events:none}
+@keyframes dive70{from{opacity:0}to{opacity:1}}
 #modes button{white-space:nowrap;padding:0 14px;font-size:13px}
 @media(max-width:1080px){#meta{display:none}footer{grid-template-columns:auto 1fr}}
 @media(max-width:795px){#tools span{display:none}#tools{gap:8px}#modes button{padding:0 8px}}
@@ -2092,12 +2106,12 @@ body dialog[open]>.notice58{font-size:12px;gap:6px;padding:9px 12px}}
 <section id="art" aria-label="Yu in Frame · 画框里的 Yu">
 <img fetchpriority="high" id="poster" width="1983" height="793" alt="MoreYuu · Film / AI Art · 画框里的 Yu" data-original="media/wideSoft-60.webp" hidden>
 <canvas width="1983" height="793" aria-hidden="true"></canvas>
-<aside class="yuIntro"><small>AI FILM & COMMERCIALS</small><p>在真实与想象之间<br>捕捉未曾发生的瞬间。</p><em lang="en">Capturing moments<br>that never were.</em></aside><button id="eye" aria-label="重播眼睛效果"></button>
+<aside class="yuIntro"><small>AI FILM & COMMERCIALS</small><p>在真实与想象之间<br>捕捉未曾发生的瞬间。</p><em lang="en">Capturing moments<br>that never were.</em><a class="studio70" href="room/" aria-label="进入我的工作室，深海互动房间">进入我的工作室 <span aria-hidden="true">↗</span><i aria-hidden="true"></i></a></aside><button id="eye" aria-label="重播眼睛效果"></button>
 <button id="works" aria-label="精选作品 Selected Works" aria-haspopup="dialog"></button>
 </section>
 <a id="status" href="">正在载入动画…</a>
 <canvas id="split" hidden></canvas></main></div><section id="gallery" data-ocean="1" data-look="1" aria-label="精选作品">
-<div id="depth" aria-hidden="true"><div id="rays"></div><div id="grain"></div><div id="bands"></div><div id="ribbons"></div></div><section id="reel" aria-label="流动作品胶片"><div id="belt"></div></section><aside class="yuIntro"><small>AI FILM & COMMERCIALS</small><p>在真实与想象之间<br>捕捉未曾发生的瞬间。</p><em lang="en">Capturing moments that never were.</em></aside><div class="eyebrow"><span>MOREYUU　 /　 FILM &amp; AI ART</span><span><button id="quickShelf">完整作品库　↗</button></span></div>
+<div id="depth" aria-hidden="true"><div id="rays"></div><div id="grain"></div><div id="bands"></div><div id="ribbons"></div></div><section id="reel" aria-label="流动作品胶片"><div id="belt"></div></section><aside class="yuIntro"><small>AI FILM & COMMERCIALS</small><p>在真实与想象之间<br>捕捉未曾发生的瞬间。</p><em lang="en">Capturing moments that never were.</em><a class="studio70" href="room/" aria-label="进入我的工作室，深海互动房间">进入我的工作室 <span aria-hidden="true">↗</span><i aria-hidden="true"></i></a></aside><div class="eyebrow"><span>MOREYUU　 /　 FILM &amp; AI ART</span><span><button id="quickShelf">完整作品库　↗</button></span></div>
 <header><h1>Selected <i>Works</i></h1><span>精选作品</span>
 <div class="modes54"><button id="strip" aria-controls="reel" aria-label="显示或隐藏胶片" aria-pressed="true" title="显示或隐藏胶片"><svg viewBox="0 0 24 24"><path d="M2 4h20v16H2zM2 8h20M2 16h20M7 4v4m5-4v4m5-4v4M7 16v4m5-4v4m5-4v4"/></svg></button><nav aria-label="展示方式"><button id="grid" aria-label="画廊" title="画廊" aria-pressed="true"><svg viewBox="0 0 24 24"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/></svg></button><button id="list" aria-label="列表" title="列表" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M2 5h20M2 12h20M2 19h20"/></svg></button></nav></div></header>
 <div id="filters" role="group" aria-label="作品分类"><button data-cat="0" aria-pressed="true">精选</button><button data-cat="1" aria-pressed="false">AI 影视短片</button><button data-cat="2" aria-pressed="false">AI 商业广告</button><button data-cat="3" aria-pressed="false">AI 视觉设计</button><button data-cat="4" aria-pressed="false">创意动画</button><button data-cat="5" aria-pressed="false">个人 IP 创作</button></div><div id="cards"><figure data-id="1"><div class="still"><img srcset="data:image/webp;base64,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 1x" data-thumb64="" src="media/deep-cover.webp" alt="深海房间"><div class="mark">01　/　00:20</div></div>
@@ -2278,7 +2292,7 @@ const silk=(()=>{
   c.drawImage(poster,X,Y,344,344,0,0,N,N)
   out=c.getImageData(0,0,N,N);src=out.data.slice()
  }
- function paint(ms){
+ function paint(ms,ctx){
   last=ms
   if(enabled){
    power22+=((calm22.matches?0:hover22)-power22)*.16;const {sin,cos}=Math,t=2*Math.PI*(ms%36000)/36000
@@ -2330,6 +2344,8 @@ const silk=(()=>{
 const water=(()=>{
  const W=561,H=793,X=1422
  const surface=(w,h)=>{const c=document.createElement('canvas');c.width=w;c.height=h;return c.getContext('2d')}
+ const right=surface(1983-1316,H)
+ right.translate(-1316,0)
  const veil=surface(W,H),layer=surface(W,H),light=surface(102,236)
  const pixels=light.createImageData(102,236),p=pixels.data
  const smooth=(a,b,x)=>{const t=Math.max(0,Math.min(1,(x-a)/(b-a)));return t*t*(3-2*t)}
@@ -2382,8 +2398,9 @@ const water=(()=>{
    layer.drawImage(light.canvas,0,0,W,H)
    layer.globalCompositeOperation='destination-in'
    layer.drawImage(veil.canvas,0,0)
-   ctx.drawImage(poster,X,0,W,H,X,0,W,H)
-   ctx.drawImage(layer.canvas,X,0);silk.paint(ms)
+   right.drawImage(poster,1316,0,667,H,1316,0,667,H)
+   right.drawImage(layer.canvas,X,0);silk.paint(ms,right)
+   ctx.drawImage(right.canvas,1316,0)
  }
  return {init,paint,parallax(v){if(v===shift)return;shift=v;if(last>=0)paint(last,true)}}
 })()
@@ -2510,6 +2527,11 @@ async function originals64(priority){
  return {hero,frames:decoded}
 }
 function revealHome(){
+ const backing=$('poster')
+ if(backing!==poster){
+  poster.id='poster';poster.alt=backing.alt
+  backing.replaceWith(poster)
+ }
  document.documentElement.dataset.hero='ready'
  $('status').hidden=true
 }
@@ -5162,10 +5184,40 @@ body dialog .path32>.summary61{position:relative;max-width:min(620px,57vw);margi
   if(e.defaultPrevented||e.metaKey||e.ctrlKey||e.altKey||e.shiftKey||e.button)return
   const link=e.target.closest('a[href]')
   if(link&&new URL(link.href).pathname===new URL('room/',location.href).pathname){
-   e.preventDefault();room62()
+   e.preventDefault()
+   if(link.matches('.studio70')&&root.classList.contains('full23')&&window===window.parent){
+    if(root.classList.contains('enter70'))return
+    root.classList.add('enter70')
+    setTimeout(()=>{room62();setTimeout(()=>root.classList.remove('enter70'),2400)},220)
+   }else room62()
   }
  })
  window.room62=room62
+ let preview70
+ const root=document.documentElement
+ window.addEventListener('pageshow',()=>root.classList.remove('enter70'))
+ for(const link of document.querySelectorAll('#art .studio70')){
+  let timer,hover=false
+  const refresh=()=>{
+   clearTimeout(timer)
+   if(!hover&&!link.matches(':focus-visible')){link.classList.remove('peek70');return}
+   timer=setTimeout(async()=>{
+    if(!preview70){
+     const im=new Image();im.decoding='async';im.fetchPriority='low';im.src='media/studio70.webp'
+     preview70=im.decode().then(()=>im.src).catch(()=>{preview70=null})
+    }
+    const url=await preview70
+    if(!url||(!hover&&!link.matches(':focus-visible')))return
+    link.querySelector('i').style.backgroundImage='url("'+url+'")'
+    link.classList.add('peek70')
+   },150)
+  }
+  link.onpointerenter=e=>{if(e.pointerType==='mouse'){hover=true;refresh()}}
+  link.onpointerleave=link.onpointercancel=()=>{hover=false;refresh()}
+  link.onfocus=refresh
+  link.onblur=()=>{hover=false;clearTimeout(timer);link.classList.remove('peek70')}
+  link.onkeydown=e=>{if(e.key==='Escape'){clearTimeout(timer);link.classList.remove('peek70')}}
+ }
  const portal=document.querySelector('.portal27')
  if(portal&&!navigator.connection?.saveData){
   let started=false,timer
