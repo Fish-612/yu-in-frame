@@ -303,9 +303,9 @@ document.body.append(box)
 const [sky,cn,video,btn]=box.children,ctx=cn.getContext('2d'),frames=new Map()
 let stopped=false,raf,t0,started=false,tail,prev=1,paused=0
 root.classList.add('runningD')
-let timeout=setTimeout(end,manual?4500:1050),stall
+let timeout=setTimeout(end,manual?6000:2800),stall
 for(const v of [ring,video]){
- v.onwaiting=()=>{if(!stopped&&!v.paused){clearTimeout(stall);stall=setTimeout(end,manual?1600:550)}}
+ v.onwaiting=()=>{if(!stopped&&!v.paused&&v.currentTime>0){clearTimeout(stall);stall=setTimeout(end,manual?2200:1150)}}
  v.onplaying=()=>clearTimeout(stall)
 }
 function end(){
@@ -317,7 +317,7 @@ function end(){
 }
 for(let name of ['keydown','wheel','touchmove'])window.addEventListener(name,end,{capture:true,passive:true})
 box.onclick=end;ring.onerror=video.onerror=end
-function image(url){let i=new Image;i.src=url;return i.decode().then(()=>i)}
+function image(url){let i=new Image;i.fetchPriority='high';i.src=url;return i.decode().then(()=>i)}
 function smooth(x){x=Math.max(0,Math.min(1,x));return x*x*(3-2*x)}
 let Y,U
 function shine(im){
@@ -566,7 +566,7 @@ if(!about){
  const hide=()=>nav.classList.toggle('covered45',!!document.querySelector('dialog[open]'))
  new MutationObserver(hide).observe(document.body,{subtree:true,attributes:true,attributeFilter:['open']});document.addEventListener('fullscreenchange',hide);hide()
 }else{
- links[3].onclick=e=>{if(e.ctrlKey||e.metaKey||e.shiftKey)return;e.preventDefault();history.pushState(null,'',location.pathname);scrollTo({top:0,behavior:'instant'});arrive();if(!motion64.matches&&!matchMedia('(prefers-reduced-motion: reduce)').matches)window.iris72?.()}
+ links[3].onclick=e=>{if(e.ctrlKey||e.metaKey||e.shiftKey)return;e.preventDefault();history.pushState(null,'',location.pathname);scrollTo({top:0,behavior:'instant'});arrive();if(!motion64.matches)window.iris72?.()}
  links[4].href='#contact'
 }
 sync(true)
@@ -961,7 +961,7 @@ for(const name of ['pageswap','pagereveal'])addEventListener(name,e=>{if(!full()
  const play=document.getElementById('play73')
  if(!window.iris72){play.hidden=true;play.style.display='none';return}
  play.onclick=()=>{window.scrollTo({top:0,behavior:'instant'});window.iris72(true)}
- if(location.hash||motion64.matches||matchMedia('(prefers-reduced-motion: reduce)').matches||performance.getEntriesByType('navigation')[0]?.type==='back_forward')return
+ if(location.hash||motion64.matches||performance.getEntriesByType('navigation')[0]?.type==='back_forward')return
  function start(){
  if(document.hidden)return
  document.removeEventListener('visibilitychange',start)
