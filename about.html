@@ -275,82 +275,117 @@ main.bio45{padding-top:68px}
 #iris72 .spec{bottom:14%}
 }
 </style><body>
+<style>
+#showD{position:fixed;inset:0;overflow:hidden;z-index:2147483646;isolation:isolate;color:white;cursor:pointer;--ice:#e4efff}
+#showD *{pointer-events:none}
+#showD>*{position:absolute}
+#skyD{inset:0;background:radial-gradient(ellipse at 52% 51%,#143965 0%,#06162d 56%,#01050d 100%)}
+#lensD{width:100%;height:100%;inset:0}
+#irisD{top:0;left:0;transform-origin:0 0;width:2160px;height:2160px;max-width:none;max-height:none;opacity:0;will-change:transform}
+#skipD{right:3vw;bottom:4svh;color:#eff6ff;background:#03102399;border:1px solid #d3edff55;border-radius:24px;padding:8px 18px;font:13px "Microsoft YaHei";pointer-events:auto;cursor:pointer}
+#skipD:hover{background:#234364}
+html.runningD{overscroll-behavior:none}
+html.runningD .intro,html.runningD .eye{opacity:var(--reveal,0)!important}
+html.runningD .eye:before{opacity:var(--stillD,0)}
+html.ready775 .eye:before{background-image:url(media/eye775.webp)!important} html.runningD .eye{translate:none!important}
+.lid43 canvas{display:none}
+#play73{display:inline-flex!important;visibility:visible!important}
+.bio45 h1 i{font-family:"Bodoni MT","Times New Roman",serif;font-style:italic;background:linear-gradient(160deg,#f9fdff 8%,#99b1ce 43%,#fff 60%,#bac9dd 87%);background-clip:text;color:transparent}
+</style>
 <script>
-;(()=>{
-try{
-if(!Element.prototype.animate)return
-const layer=document.createElement('div')
-layer.id='iris72'
-layer.setAttribute('aria-hidden','true')
-layer.innerHTML=`<div class="reg"><span>YU IN FRAME</span><span>F / 2.8　 +</span></div>
-<div class="type"><b>Yu</b><span>REALITY<br>IMAGINATION</span></div>
-<svg class="hub" viewBox="-250 -250 500 500" xmlns="http://www.w3.org/2000/svg">
-<defs>
-<linearGradient id="sil72" x1="0" y1="0" x2=".8" y2="1"><stop stop-color="#28405b"/><stop offset=".32" stop-color="#8fabc4"/><stop offset=".58" stop-color="#fff"/><stop offset=".82" stop-color="#a8c3da"/><stop offset="1" stop-color="#466782"/></linearGradient>
-<linearGradient id="fold72" x1=".35" y1="0" x2=".5" y2="1"><stop stop-color="#d4eeff"/><stop offset=".22" stop-color="#6284a6"/><stop offset=".6" stop-color="#192d49"/><stop offset="1" stop-color="#040e20"/></linearGradient>
-</defs>
-<g fill="none" stroke="#acd9ff" stroke-width=".65">
-<circle r="236" opacity=".55"/><circle r="225" stroke-width="7" stroke-dasharray="1 10.04" opacity=".65"/>
-<circle r="244" stroke-width="2" stroke-dasharray="73 310.27"/>
-<ellipse rx="345" ry="101" transform="rotate(-29)" opacity=".55"/><circle cx="302" cy="-167" r="4" fill="white"/>
-<path d="M-260 0h51M209 0h51M0 -260v51M0 209v51" stroke-width="1.4"/>
-</g>
-<g class="glint" fill="#d9edff"><path d="M-14 0Q0 0 0 -17Q0 0 14 0Q0 0 0 17Q0 0 -14 0" transform="translate(-205 -117)"/><circle cx="204" cy="119" r="4"/></g>
-<circle class="hole" r="82"/>
-<g class="metal">${Array.from({length:10},(_,i)=>`<g transform="rotate(${i*36})" opacity="${.78+.22*Math.cos(i*.628)}"><g class="blade" stroke-width=".65"><path d="M39 0L144 -155 152 -51 32 23Z" fill="url(#fold72)" stroke="#7694b0"/><path d="M39 0L93 -130 144 -155Z" fill="url(#sil72)" stroke="#d4e9fe"/><path d="M39 0L144 -155 32 23Z" fill="url(#sil72)"/><path d="M39 0L144 -155" stroke="white"/></g></g>`).join('')}</g></svg>
-<div class="spec">Aperture<small>IRIS　 /　 01</small></div>`
+window.irisActive72=()=>false
+window.iris72=(manual=false)=>{
+if(document.querySelector('#showD'))return
+const ring=document.createElement('video');if(!ring.canPlayType('video/webm; codecs=vp9')||(!manual&&(navigator.connection?.saveData||/2g/.test(navigator.connection?.effectiveType))))return;ring.muted=true;ring.playsInline=true;ring.preload='auto';ring.src='media/aperture775.webm';const box=document.createElement('div'),root=document.documentElement,eye=document.querySelector('.lid43')
+box.id='showD'
+box.innerHTML='<div id="skyD"></div><canvas id="lensD"></canvas><video id="irisD" muted preload="none" playsinline></video><button id="skipD">跳过　↗</button>'
+document.body.append(box)
+const [sky,cn,video,btn]=box.children,ctx=cn.getContext('2d'),frames=new Map()
+let stopped=false,raf,t0,started=false,tail,prev=1,paused=0
+root.classList.add('runningD')
+let timeout=setTimeout(end,manual?4500:1050),stall
+for(const v of [ring,video]){
+ v.onwaiting=()=>{if(!stopped&&!v.paused){clearTimeout(stall);stall=setTimeout(end,manual?1600:550)}}
+ v.onplaying=()=>clearTimeout(stall)
+}
+function end(){
+ if(stopped)return
+ stopped=true;clearTimeout(timeout);cancelAnimationFrame(raf);clearTimeout(stall);for(const v of [ring,video]){v.onerror=v.onwaiting=v.onplaying=null;v.pause();if(!v.ended){v.removeAttribute("src");v.load()}}box.remove();frames.clear()
+ eye.parentElement.style.translate='0px 0px';root.classList.remove('runningD');root.style.removeProperty('--reveal');root.style.removeProperty('--stillD')
+ for(let name of ['keydown','wheel','touchmove'])window.removeEventListener(name,end,true)
+ document.querySelector('#play73').lastChild.data='重播入场动画'
+}
+for(let name of ['keydown','wheel','touchmove'])window.addEventListener(name,end,{capture:true,passive:true})
+box.onclick=end;ring.onerror=video.onerror=end
+function image(url){let i=new Image;i.src=url;return i.decode().then(()=>i)}
+function smooth(x){x=Math.max(0,Math.min(1,x));return x*x*(3-2*x)}
+let Y,U
+function shine(im){
+ let off=document.createElement('canvas');off.width=im.width;off.height=im.height
+ return (x,y,w,h,t)=>{
+ let q=off.getContext('2d')
+ q.globalCompositeOperation='copy';q.drawImage(im,0,0)
+ q.globalCompositeOperation='source-atop'
+ let ix=im.width*t,g=q.createLinearGradient(ix-360,0,ix+180,im.height*.22)
+ g.addColorStop(0,'#ffffff00');g.addColorStop(.55,'#ffffff9c');g.addColorStop(1,'#ffffff00')
+ q.fillStyle=g;q.fillRect(0,0,im.width,im.height)
+ ctx.drawImage(off,x,y,w,h)
+ }
+}
+function draw(now){
+ if(stopped)return
 
-const root=document.documentElement
-let done=true,animations=[],timer
-const events=['pointerdown','wheel','keydown','touchstart','pagehide','hashchange']
-function end(event){
- if(event?.type==='keydown'&&event.key!=='Escape'&&event.key!=='Tab')return
- if(done)return
- done=true
- clearTimeout(timer)
- animations.forEach(a=>a.cancel())
- layer.remove()
- const c=document.querySelector('.lid43 canvas')
- if(c)c.getContext('2d').clearRect(0,0,c.width,c.height)
- document.getElementById('play73').lastChild.data='重播入场动画'
- root.classList.remove('enter72')
- events.forEach(e=>window.removeEventListener(e,end,true))
+ let t=ring.currentTime
+ if(ring.ended){if(!t0)t0=now;t=3+(now-t0)/1000}
+ let frame=Math.min(90,1+Math.floor(t*30))
+ box.dataset.frame=frame;const w=box.clientWidth,h=box.clientHeight,dpr=Math.min(2,devicePixelRatio,3000/Math.max(w,h)),p=w/h<1.05
+ if(cn.width!==Math.round(w*dpr)||cn.height!==Math.round(h*dpr)){cn.width=Math.round(w*dpr);cn.height=Math.round(h*dpr)}
+ const g=ctx,e=(a,b)=>smooth((t-a)/(b-a)),u=Math.min(w/3840,h/2160),s=p?w/3840:u
+ g.setTransform(dpr,0,0,dpr,0,0);if(t<3.15)g.clearRect(0,0,w,h)
+ let x=w/2,y=h/2,open=e(.59,1.3),shut=e(2.04,2.98),alpha=e(.73,1.26)*(1-e(1.97,2.44)),d=(1-open)*Math.max(w*1.17,h*1.68)+open*(p?w*1.12:Math.min(h*.966,w*.87))
+ d*=1+shut*shut*1.86
+ let cy=Math.max(y-(1-open)*d*.127,h-d/2-1)*(1-e(1.025,1.3))+(y-(1-open)*d*.127)*e(1.025,1.3),cx=x+(1-open)*w*.11
+ if(t<3.14){
+ g.save();g.globalAlpha=.52*alpha;g.strokeStyle='#89beff85';g.lineWidth=.85
+ for(let r of [1710,1750]){g.beginPath();g.ellipse(x,y,r*s,r*.255*s,-.34+(t-1.6)*.14,0,7);g.stroke()}g.restore()
+ function label(str,X,Y,size,tracking=2){g.font=size+'px Arial';g.letterSpacing=tracking+'px';g.fillStyle='#dfeeff';g.fillText(str,X,Y)}
+ let font=Math.max(10,Math.min(w,h)*.014)
+ g.globalAlpha=1-e(2.25,2.65);label('YU IN FRAME',.04*w,.066*h,font)
+ label(t<.9?'01    /    APERTURE':t<2.22?'02    /    FORM':'03    /    IRIS',.04*w,.94*h,font)
+ g.globalAlpha=alpha
+ if(alpha>0)Y(x-(1905+900*(1-e(.72,1.23))+650*e(2,2.44))*s,y-(p?1350:920)*s,2030*s,1780*s,(t-1)*1.75)
+ g.globalAlpha=1-e(2.85,3.095)
+ g.drawImage(ring,cx-d/2,cy-d/2,d,d)
+ g.globalAlpha=alpha
+ if(alpha>0)U(x+(970*(1-e(.8,1.35))+710*e(2.02,2.45))*s,y+(p?115:-385)*s,1660*s,1250*s,(t-1.23)*1.6)
+ g.globalAlpha=e(1.15,1.41)*(1-e(1.98,2.26))
+ if(p){g.textAlign='center';label('REALITY   /   IMAGINATION',x,y-w*.68,Math.max(12,w*.031));g.textAlign='left'}
+ else{label('REALITY',x+1090*s,y-696*s,91*s);label('IMAGINATION',x+1095*s,y-607*s,59*s)}
+ g.globalAlpha=e(2.73,3.06);g.fillStyle='#01050a';g.fillRect(0,0,w,h);g.globalAlpha=1
+ }
+ if(t>=2.96&&!started){started=true;video.playbackRate=1.14;video.play().catch(end)}
+ if(started){
+ let z=video.currentTime
+ if(!tail&&z>=.98)tail=now-z/0.00114;if(tail)z=(now-tail)*.00114
+ let q=Math.max(0,Math.min(1,(z-1.02)/1.28)),a=q*q*q*(10-15*q+6*q*q),r=eye.getBoundingClientRect(),D=Math.max(w,h)*1.18,L=w*.5-D*.54,T=h*.5-D*.50
+ let side=D+(r.width-D)*a
+ video.style.transform='translate3d('+(L+(r.left-L)*a)+'px,'+(T+(r.top-T)*a)+'px,0) scale('+side/2160+')'
+ video.style.borderRadius=50*smooth((a-.01)*1.55)+'%'
+ video.style.opacity=smooth(z/.33)*(1-smooth((z-2.30)/.17));root.style.setProperty('--stillD',smooth((z-2.18)/.12))
+ cn.style.opacity=1-smooth(z/.29)
+ sky.style.opacity=1-smooth((a-.02)*1.45)
+ btn.style.opacity=1-a
+ root.style.setProperty('--reveal',smooth((a-.18)/.79))
+ if(z>=2.48){end();return}
+ }
+ raf=requestAnimationFrame(draw)
 }
 
-
-window.irisActive72=()=>!done
-window.iris72=()=>{
- if(!done||document.hidden)return
- done=false
- animations=[]
- document.body.append(layer)
- events.forEach(e=>window.addEventListener(e,end,{capture:true,passive:true}))
- timer=setTimeout(end,3300)
- try{
- const eye=document.querySelector('.eye'),box=eye.getBoundingClientRect(),hub=layer.querySelector('.hub'),d=hub.getBoundingClientRect().width
- const x=innerWidth/2-box.x-box.width/2,y=innerHeight/2-box.y-box.height/2
- const pose=s=>'translate('+x+'px,'+y+'px) scale('+d*s/box.width+')'
- const run=(el,frames,duration,delay=0,easing='cubic-bezier(.23,.75,.25,1)')=>{
- const a=(typeof el==='string'?layer.querySelector(el):el).animate(frames,{duration,delay,easing,fill:'both'})
- animations.push(a);return a}
- root.classList.add('enter72');window.irisStart72=performance.now()
- run('.spec',[{opacity:0,transform:'translateY(25px)'},{opacity:1,transform:'none',offset:.32},{opacity:1,offset:.7},{opacity:0,transform:'translateY(-24px)'}],840,0,'ease-in-out')
- run('.type b',[{transform:'translateX(-60%) skewX(-12deg)',opacity:0},{transform:'none',opacity:1}],590,560)
- run('.type span',[{transform:'translateX(48%)',letterSpacing:'.42em',opacity:0},{transform:'none',letterSpacing:'.14em',opacity:1}],640,645)
- run('.type',[{opacity:1},{opacity:0,transform:'scale(1.18)'}],380,1400)
- run(hub,[{transform:'scale(.47) rotate(-42deg)',opacity:0},{transform:'scale(1) rotate(0deg)',opacity:1}],630)
- run('.glint',[{transform:'rotate(-97deg)'},{transform:'rotate(47deg)'}],2020)
- run('.metal',[{transform:'rotate(-90deg)'},{transform:'rotate(32deg)',offset:.55},{transform:'rotate(38deg)',offset:.69},{transform:'rotate(142deg)'}],1910,0,'ease-in-out')
- layer.querySelectorAll('.blade').forEach(el=>run(el,[{transform:'translateX(0) rotate(0deg)',opacity:1},{transform:'translateX(130px) rotate(24deg)',opacity:1,offset:.72},{transform:'translateX(200px) rotate(39deg)',opacity:0}],610,1270,'ease-in-out'))
- run('.hole',[{opacity:1},{opacity:0}],180,1310)
- window.irisClock72=run(eye,[{transform:pose(.12),opacity:0,easing:'cubic-bezier(.4,0,.2,1)'},{transform:pose(.79),opacity:1,offset:.37},{transform:pose(.84),opacity:1,offset:.52,easing:'cubic-bezier(.6,0,.25,1)'},{transform:'translate(0,0) scale(1)',opacity:1}],1130,1320,'linear')
- run(layer,[{opacity:1},{opacity:0}],510,1810,'ease-in-out')
- run(document.querySelector('.intro'),[{opacity:0,transform:'translateY(18px)'},{opacity:1,transform:'none'}],540,1940).finished.then(end,()=>{})
- window.eye73?.()
- }catch{end()}
+Promise.all([image('media/upper775.webp'),image('media/lower775.webp')]).then(async([y,u])=>{if(stopped)return;Y=shine(y);U=shine(u);await ring.play();if(stopped)return;clearTimeout(timeout);timeout=setTimeout(end,8500)
+ video.preload='auto';video.src='media/open775.mp4'
+ image('media/eye775.webp').then(()=>{if(!stopped)root.classList.add('ready775')}).catch(()=>{})
+ raf=requestAnimationFrame(draw)}).catch(end)
 }
-}catch{}
-})()
 </script>
 <main class="bio45">
 <nav><b>MOREYUU</b><a href="./">首页</a><a href="./#featured">精选作品</a><a href="./#library">完整作品库 ↗</a></nav>
@@ -925,7 +960,7 @@ for(const name of ['pageswap','pagereveal'])addEventListener(name,e=>{if(!full()
 </script><script>;(()=>{
  const play=document.getElementById('play73')
  if(!window.iris72){play.hidden=true;play.style.display='none';return}
- play.onclick=()=>{window.scrollTo({top:0,behavior:'instant'});window.iris72()}
+ play.onclick=()=>{window.scrollTo({top:0,behavior:'instant'});window.iris72(true)}
  if(location.hash||motion64.matches||matchMedia('(prefers-reduced-motion: reduce)').matches||performance.getEntriesByType('navigation')[0]?.type==='back_forward')return
  function start(){
  if(document.hidden)return
